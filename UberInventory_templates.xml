@@ -6,10 +6,10 @@
     <Frame name="UberInventory_MoneyFrame_Template" inherits="SmallMoneyFrameTemplate" hidden="true" virtual="true" enableMouse="false">
         <Scripts>
             <OnLoad>
-                SmallMoneyFrame_OnLoad( self );
-                _G[ self:GetName().."GoldButton" ]:EnableMouse( false );
-                _G[ self:GetName().."SilverButton" ]:EnableMouse( false );
-                _G[ self:GetName().."CopperButton" ]:EnableMouse( false );
+                SmallMoneyFrame_OnLoad(self)
+                _G[self:GetName() .. "GoldButton"]:EnableMouse(false)
+                _G[self:GetName() .. "SilverButton"]:EnableMouse(false)
+                _G[self:GetName() .. "CopperButton"]:EnableMouse(false)
             </OnLoad>
         </Scripts>
     </Frame>
@@ -94,19 +94,19 @@
                 </Anchors>
                 <Scripts>
                     <OnEnter>
-                        UberInventory_InventoryItem_OnEnter( self );
+                        UberInventory_InventoryItem_OnEnter(self)
                     </OnEnter>
                     <OnLeave>
-                        UberInventory_InventoryItem_OnLeave( self );
+                        UberInventory_InventoryItem_OnLeave(self)
                     </OnLeave>
                     <OnClick>
-                        local record = self:GetAttribute( "inventoryitem" );
-                        if ( record and UberInventoryFrameScroll:IsMouseOver() ) then
-                            HandleModifiedItemClick( UberInventory_GetLink( record.itemid, record ) );
-                        end;
+                        local record = self:GetAttribute("inventoryitem")
+                        if record and UberInventoryFrameScroll:IsMouseOver() then
+                            HandleModifiedItemClick(UberInventory_GetLink(record.itemid, record))
+                        end
                     </OnClick>
                     <OnUpdate>
-                        UberInventory_ItemButton_OnUpdate( self, elapsed );
+                        UberInventory_ItemButton_OnUpdate(self, elapsed)
                     </OnUpdate>
                 </Scripts>
             </ItemButton>
@@ -192,9 +192,9 @@
             </Anchor>
         </Anchors>
 		<Scripts>
-			<OnClick>
-				UberInventory_DisplayDeletionList_Click( self );
-			</OnClick>
+            <OnClick>
+                UberInventory_DisplayDeletionList_Click(self)
+            </OnClick>
 <!--		<OnEnter>
 				print("  Chardel1 button entered.");
 			</OnEnter>									-->
@@ -207,20 +207,20 @@
         <Size x="26" y="26"/>
         <Scripts>
             <OnShow>
-                local label = _G[ self:GetName() .. "Text" ];
-                label:SetText( UBI_CheckButtons[ self:GetID() ]["text"] );
+                local label = _G[self:GetName() .. "Text"]
+                label:SetText(UBI_CheckButtons[self:GetID()]["text"])
                 -- Screen coordinates can be nil during the first OnShow.
-                self:SetHitRectInsets( 0, -( label:GetStringWidth() + 4 ), 0, 0 );
+                self:SetHitRectInsets(0, -(label:GetStringWidth() + 4), 0, 0)
             </OnShow>
             <OnEnter>
-                GameTooltip:SetOwner( self, "ANCHOR_RIGHT" );
-                GameTooltip:SetText( UBI_CheckButtons[ self:GetID() ]["tooltip"], nil, nil, nil, nil, 1 );
+                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                GameTooltip:SetText(UBI_CheckButtons[self:GetID()]["tooltip"], nil, nil, nil, nil, 1)
             </OnEnter>
             <OnLeave>
-                GameTooltip:Hide();
+                GameTooltip:Hide()
             </OnLeave>
-			<OnClick>
-			</OnClick>
+            <OnClick>
+            </OnClick>
         </Scripts>
     </CheckButton>
 
@@ -232,14 +232,14 @@
         </HitRectInsets>
         <Scripts>
             <OnShow>
-                _G[ self:GetName() .. "Text" ]:SetText( UBI_CheckButtons[ self:GetID() ]["text"] );
+                _G[self:GetName() .. "Text"]:SetText(UBI_CheckButtons[self:GetID()]["text"])
             </OnShow>
             <OnEnter>
-                GameTooltip:SetOwner( self, "ANCHOR_RIGHT" );
-                GameTooltip:SetText( UBI_CheckButtons[ self:GetID() ]["tooltip"], nil, nil, nil, nil, 1 );
+                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                GameTooltip:SetText(UBI_CheckButtons[self:GetID()]["tooltip"], nil, nil, nil, nil, 1)
             </OnEnter>
             <OnLeave>
-                GameTooltip:Hide();
+                GameTooltip:Hide()
             </OnLeave>
         </Scripts>
     </CheckButton>
@@ -269,16 +269,16 @@
                     tile = true,
                     tileSize = 32,
                     edgeSize = 32,
-                    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-                });
-                self:SetBackdropBorderColor(1, 1, 1, 1);
+                    insets = { left = 11, right = 12, top = 12, bottom = 11 },
+                })
+                self:SetBackdropBorderColor(1, 1, 1, 1)
             </OnLoad>
 		    <!-- 20191224 Strings no longer accepted since 7.3. Replaced by a SoundKitID. -->
-            <OnShow> PlaySound(SOUNDKIT.IG_CHARACTER_INFO_OPEN); </OnShow>
-            <OnHide> PlaySound(SOUNDKIT.IG_CHARACTER_INFO_CLOSE); </OnHide>
-            <OnMouseDown> self:StartMoving(); </OnMouseDown>
-            <OnMouseUp> self:StopMovingOrSizing(); </OnMouseUp>
-            <OnDragStop> self:StopMovingOrSizing(); </OnDragStop>
+            <OnShow> PlaySound(SOUNDKIT.IG_CHARACTER_INFO_OPEN) </OnShow>
+            <OnHide> PlaySound(SOUNDKIT.IG_CHARACTER_INFO_CLOSE) </OnHide>
+            <OnMouseDown> self:StartMoving() </OnMouseDown>
+            <OnMouseUp> self:StopMovingOrSizing() </OnMouseUp>
+            <OnDragStop> self:StopMovingOrSizing() </OnDragStop>
         </Scripts>
     </Frame>
 

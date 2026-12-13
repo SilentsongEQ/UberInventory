@@ -22,6 +22,18 @@
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 
+Version 12.1.7.2
+- Added `/ubi bankvisits` to show each tracked character's last bank visit in realm time. Character names use class colors and missing visits are flagged in orange as `**No visit recorded**`.
+- Renamed Space to Storage & XP and aligned its labels and values with the Money section.
+- Added a blue Warband label and balance above Overall in the Money section. The balance refreshes when the main window opens and when Warband gold is deposited or withdrawn.
+- Added the current character's rested XP amount and percentage to the main window. The values turn green when rested XP is available.
+- Updated the Bags, Bank, and Warband Bank counts to say "slots free". Counts are green when slots are available and red when none are free.
+- Added a Gold button and `/ubi goldreport` to open a compact, scrollable Gold by Character dialog. It uses the main window's font size and a solid background, with characters grouped by realm and whole-gold balances aligned on the right. The final layout was verified in-game.
+- Fixed the Character & Guild Data Deletion list so confirmation targets match the selected row after scrolling or removing an entry.
+
+Version 12.1.7.1
+- Updated interface metadata for WoW Retail 12.1.7.
+
 Version 12.1.5.3
 - Fixed item tooltip totals counting the selected alt twice, while preserving counts for same-name characters on other realms.
 - Fixed slash searches omitting account-bank-only matches when character items also match, and combine counts by item ID.

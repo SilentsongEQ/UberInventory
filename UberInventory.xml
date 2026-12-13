@@ -6,17 +6,17 @@
     <Frame parent="UIParent" name="UBI">
         <Scripts>
             <OnLoad>
-                UberInventory_OnLoad();
+                UberInventory_OnLoad()
             </OnLoad>
             <OnEvent>
-                UberInventory_OnEvent( self, event, ... );
+                UberInventory_OnEvent(self, event, ...)
             </OnEvent>
             <OnUpdate>
-				<!-- Check for mail expiration at midnight each day -->
-                if ( UBI_CHECK_DATE ~= date( "%Y%m%d" ) ) then
-                    UBI_CHECK_DATE = date( "%Y%m%d" );
-                    UberInventory_MailExpirationCheck();
-                end;
+                <!-- Check for mail expiration at midnight each day -->
+                if UBI_CHECK_DATE ~= date("%Y%m%d") then
+                    UBI_CHECK_DATE = date("%Y%m%d")
+                    UberInventory_MailExpirationCheck()
+                end
             </OnUpdate>
         </Scripts>
     </Frame>
@@ -33,15 +33,19 @@
                     </Anchor>
                 </Anchors>
                 <Scripts>
-                    <OnMouseDown> if ( IsShiftKeyDown() ) then self:StartMoving(); end; </OnMouseDown>
-                    <OnMouseUp> self:StopMovingOrSizing(); </OnMouseUp>
-                    <OnDragStop> self:StopMovingOrSizing(); </OnDragStop>
+                    <OnMouseDown>
+                        if IsShiftKeyDown() then
+                            self:StartMoving()
+                        end
+                    </OnMouseDown>
+                    <OnMouseUp> self:StopMovingOrSizing() </OnMouseUp>
+                    <OnDragStop> self:StopMovingOrSizing() </OnDragStop>
                     <OnEnter>
-                        GameTooltip:SetOwner( self, "ANCHOR_BOTTOMRIGHT" );
-                        GameTooltip:SetText( UBI_MOVEMENT, nil, nil, nil, nil, 1 );
+                        GameTooltip:SetOwner(self, "ANCHOR_BOTTOMRIGHT")
+                        GameTooltip:SetText(UBI_MOVEMENT, nil, nil, nil, nil, 1)
                     </OnEnter>
                     <OnLeave>
-                        GameTooltip:Hide();
+                        GameTooltip:Hide()
                     </OnLeave>
                 </Scripts>
             </Frame>
@@ -202,22 +206,28 @@
                                 </Anchors>
                                 <Scripts>
                                     <OnLoad>
-                                        _G[ self:GetName().. "Text" ]:SetFormattedText( UBI_OPTION_ALPHA, self:GetValue()*100 );
-                                        _G[ self:GetName().."Low" ]:SetText( "0 %" );
-                                        _G[ self:GetName().."High" ]:SetText( "100 %" );
-                                        self:SetMinMaxValues( 0, 1 );
-                                        self:SetValueStep( 0.1 );
+                                        _G[self:GetName() .. "Text"]:SetFormattedText(
+                                            UBI_OPTION_ALPHA,
+                                            self:GetValue() * 100
+                                        )
+                                        _G[self:GetName() .. "Low"]:SetText("0 %")
+                                        _G[self:GetName() .. "High"]:SetText("100 %")
+                                        self:SetMinMaxValues(0, 1)
+                                        self:SetValueStep(0.1)
                                     </OnLoad>
                                     <OnEnter>
-                                        GameTooltip:SetOwner( self, "ANCHOR_RIGHT" );
-                                        GameTooltip:SetText( UBI_OPTION_ALPHA_TIP, nil, nil, nil, nil, 1 );
+                                        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                                        GameTooltip:SetText(UBI_OPTION_ALPHA_TIP, nil, nil, nil, nil, 1)
                                     </OnEnter>
                                     <OnLeave>
-                                        GameTooltip:Hide();
+                                        GameTooltip:Hide()
                                     </OnLeave>
                                     <OnValueChanged>
-                                        _G[ self:GetName().. "Text" ]:SetFormattedText( UBI_OPTION_ALPHA, self:GetValue()*100 );
-                                        UberInventory_Change_Alpha( self:GetValue() );
+                                        _G[self:GetName() .. "Text"]:SetFormattedText(
+                                            UBI_OPTION_ALPHA,
+                                            self:GetValue() * 100
+                                        )
+                                        UberInventory_Change_Alpha(self:GetValue())
                                     </OnValueChanged>
                                 </Scripts>
                             </Slider>
@@ -360,7 +370,7 @@
                                 </Anchors>
                                 <Scripts>
                                     <OnClick>
-                                        UberInventory_Redraw_TooltipOptions();
+                                        UberInventory_Redraw_TooltipOptions()
                                     </OnClick>
                                 </Scripts>
                             </CheckButton>
@@ -418,14 +428,14 @@
 
         <Scripts>
             <OnShow>
-                UberInventory_SetOptions( self );
+                UberInventory_SetOptions(self)
             </OnShow>
 			<!-- Added 11.0.0.2 to fix options not saving -->
             <OnHide>
-                if ( self.optionsLoaded ) then
-                    UberInventory_SaveOptions( self );
-                    UberInventory_UpdateUI();
-                end;
+                if self.optionsLoaded then
+                    UberInventory_SaveOptions(self)
+                    UberInventory_UpdateUI()
+                end
             </OnHide>
         </Scripts>
     </Frame>
@@ -487,7 +497,7 @@
                 <FontString name="$MoneyTitle" inherits="GameFontNormalLarge" text="UBI_MONEY_TITLE">
                     <Anchors>
                         <Anchor point="BOTTOMLEFT" relativeTo="$parent">
-                            <Offset><AbsDimension x="20" y="100"/></Offset>
+                            <Offset><AbsDimension x="20" y="117"/></Offset>
                         </Anchor>
                     </Anchors>
                  </FontString>
@@ -503,11 +513,11 @@
 <!-- Wallet string -->
                 <FontString name="$parentMoneyWallet" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_MONEY_WALLET">
                     <Size>
-                        <AbsDimension x="80" y="11"/>
+                        <AbsDimension x="104" y="11"/>
                     </Size>
                     <Anchors>
                         <Anchor point="BOTTOMLEFT" relativeTo="$parent">
-                            <Offset><AbsDimension x="20" y="87"/></Offset>
+                            <Offset><AbsDimension x="20" y="104"/></Offset>
                         </Anchor>
                     </Anchors>
                 </FontString>
@@ -522,7 +532,7 @@
 <!-- Mail string -->
                 <FontString name="$parentMoneyMail" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_MONEY_MAIL">
                     <Size>
-                        <AbsDimension x="80" y="11"/>
+                        <AbsDimension x="104" y="11"/>
                     </Size>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativeTo="$parentMoneyWallet" relativePoint="BOTTOMLEFT">
@@ -532,8 +542,8 @@
                 </FontString>
                 <FontString name="$parentMoneyMailCash" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_EMPTY_TEXT">
                     <Anchors>
-                        <Anchor point="TOPLEFT" relativeTo="$parentMoneyWalletCash" relativePoint="BOTTOMLEFT">
-                            <Offset><AbsDimension x="0" y="-5"/></Offset>
+                        <Anchor point="LEFT" relativeTo="$parentMoneyMail" relativePoint="RIGHT">
+                            <Offset><AbsDimension x="0" y="0"/></Offset>
                         </Anchor>
                     </Anchors>
                 </FontString>
@@ -541,7 +551,7 @@
 <!-- Guild cash string -->
                 <FontString name="$parentMoneyOthers" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_MONEY_GUILDALT">
                     <Size>
-                        <AbsDimension x="80" y="11"/>
+                        <AbsDimension x="104" y="11"/>
                     </Size>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativeTo="$parentMoneyMail" relativePoint="BOTTOMLEFT">
@@ -551,16 +561,16 @@
                 </FontString>
                 <FontString name="$parentMoneyOthersCash" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_EMPTY_TEXT">
                     <Anchors>
-                        <Anchor point="TOPLEFT" relativeTo="$parentMoneyMailCash" relativePoint="BOTTOMLEFT">
-                            <Offset><AbsDimension x="0" y="-5"/></Offset>
+                        <Anchor point="LEFT" relativeTo="$parentMoneyOthers" relativePoint="RIGHT">
+                            <Offset><AbsDimension x="0" y="0"/></Offset>
                         </Anchor>
                     </Anchors>
                 </FontString>
 
-<!-- Overall cash string -->
-                <FontString name="$parentMoneyAccount" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_MONEY_ACCOUNT">
+<!-- Warband cash string -->
+                <FontString name="$parentMoneyWarband" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_MONEY_WARBAND">
                     <Size>
-                        <AbsDimension x="80" y="11"/>
+                        <AbsDimension x="104" y="11"/>
                     </Size>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativeTo="$parentMoneyOthers" relativePoint="BOTTOMLEFT">
@@ -568,10 +578,27 @@
                         </Anchor>
                     </Anchors>
                 </FontString>
+                <FontString name="$parentMoneyWarbandCash" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_EMPTY_TEXT">
+                    <Anchors>
+                        <Anchor point="LEFT" relativeTo="$parentMoneyWarband" relativePoint="RIGHT"/>
+                    </Anchors>
+                </FontString>
+
+<!-- Overall cash string -->
+                <FontString name="$parentMoneyAccount" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_MONEY_ACCOUNT">
+                    <Size>
+                        <AbsDimension x="104" y="11"/>
+                    </Size>
+                    <Anchors>
+                        <Anchor point="TOPLEFT" relativeTo="$parentMoneyWarband" relativePoint="BOTTOMLEFT">
+                            <Offset><AbsDimension x="0" y="-6"/></Offset>
+                        </Anchor>
+                    </Anchors>
+                </FontString>
                 <FontString name="$parentMoneyAccountCash" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_EMPTY_TEXT">
                     <Anchors>
-                        <Anchor point="TOPLEFT" relativeTo="$parentMoneyOthersCash" relativePoint="BOTTOMLEFT">
-                            <Offset><AbsDimension x="0" y="-5"/></Offset>
+                        <Anchor point="LEFT" relativeTo="$parentMoneyAccount" relativePoint="RIGHT">
+                            <Offset><AbsDimension x="0" y="0"/></Offset>
                         </Anchor>
                     </Anchors>
                 </FontString>
@@ -590,38 +617,76 @@
 				
 
 <!-- Bag slot info -->
-                <FontString name="$parentBagSlots" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_SLOT_BAGS">
+                <FontString name="$parentBagSlotsLabel" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_SLOT_BAGS_LABEL">
                     <Size>
-                        <AbsDimension x="240" y="11"/>
+                        <AbsDimension x="104" y="11"/>
                     </Size>
                     <Anchors>
-                        <Anchor point="TOPLEFT" relativeTo="$parentMoneyWallet" relativePoint="TOPRIGHT">
-                            <Offset><AbsDimension x="220" y="0"/></Offset>
+                        <Anchor point="TOPLEFT" relativeTo="$parentMoneyWallet" relativePoint="TOPLEFT">
+                            <Offset><AbsDimension x="300" y="0"/></Offset>
+                        </Anchor>
+                    </Anchors>
+                </FontString>
+                <FontString name="$parentBagSlots" inherits="GameFontHighlight" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="LEFT" relativeTo="$parentBagSlotsLabel" relativePoint="RIGHT">
+                            <Offset><AbsDimension x="0" y="0"/></Offset>
                         </Anchor>
                     </Anchors>
                 </FontString>
 
 <!-- Bank slot info -->
-                <FontString name="$parentBankSlots" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_SLOT_BANK">
+                <FontString name="$parentBankSlotsLabel" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_SLOT_BANK_LABEL">
                     <Size>
-                        <AbsDimension x="200" y="11"/>
+                        <AbsDimension x="104" y="11"/>
                     </Size>
                     <Anchors>
-                        <Anchor point="TOPLEFT" relativeTo="$parentBagSlots" relativePoint="BOTTOMLEFT">
-                            <Offset><AbsDimension x="0" y="-6"/></Offset>
+                        <Anchor point="TOPLEFT" relativeTo="$parentMoneyMail" relativePoint="TOPLEFT">
+                            <Offset><AbsDimension x="300" y="0"/></Offset>
+                        </Anchor>
+                    </Anchors>
+                </FontString>
+                <FontString name="$parentBankSlots" inherits="GameFontHighlight" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="LEFT" relativeTo="$parentBankSlotsLabel" relativePoint="RIGHT">
+                            <Offset><AbsDimension x="0" y="0"/></Offset>
                         </Anchor>
                     </Anchors>
                 </FontString>
 
 <!-- Account Bank slot info -->
-                <FontString name="$parentAccountBankSlots" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_SLOT_ACCOUNTBANK">
+                <FontString name="$parentAccountBankSlotsLabel" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_SLOT_ACCOUNTBANK_LABEL">
                     <Size>
-                        <AbsDimension x="240" y="11"/>
+                        <AbsDimension x="104" y="11"/>
                     </Size>
                     <Anchors>
-                        <Anchor point="TOPLEFT" relativeTo="$parentBankSlots" relativePoint="BOTTOMLEFT">
-                            <Offset><AbsDimension x="0" y="-6"/></Offset>
+                        <Anchor point="TOPLEFT" relativeTo="$parentMoneyOthers" relativePoint="TOPLEFT">
+                            <Offset><AbsDimension x="300" y="0"/></Offset>
                         </Anchor>
+                    </Anchors>
+                </FontString>
+                <FontString name="$parentAccountBankSlots" inherits="GameFontHighlight" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="LEFT" relativeTo="$parentAccountBankSlotsLabel" relativePoint="RIGHT">
+                            <Offset><AbsDimension x="0" y="0"/></Offset>
+                        </Anchor>
+                    </Anchors>
+                </FontString>
+
+<!-- Current character rested experience -->
+                <FontString name="$parentRestedXPLabel" inherits="GameFontHighlight" justifyH="LEFT" text="UBI_RESTED_WINDOW_LABEL">
+                    <Size>
+                        <AbsDimension x="104" y="11"/>
+                    </Size>
+                    <Anchors>
+                        <Anchor point="TOPLEFT" relativeTo="$parentMoneyWarband" relativePoint="TOPLEFT">
+                            <Offset><AbsDimension x="300" y="0"/></Offset>
+                        </Anchor>
+                    </Anchors>
+                </FontString>
+                <FontString name="$parentRestedXP" inherits="GameFontHighlight" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="LEFT" relativeTo="$parentRestedXPLabel" relativePoint="RIGHT"/>
                     </Anchors>
                 </FontString>
 
@@ -650,13 +715,13 @@
                 <Scripts>
                     <OnShow>
                         -- Add options to the list
-                        UIDropDownMenu_Initialize( self, UberInventory_Locations_Init );
+                        UIDropDownMenu_Initialize(self, UberInventory_Locations_Init)
 
                         -- By default select first one from the list
-                        UIDropDownMenu_SetText( self, UBI_LocationList[UBI_FILTER_LOCATIONS].value );
+                        UIDropDownMenu_SetText(self, UBI_LocationList[UBI_FILTER_LOCATIONS].value)
 
                         -- Set width
-                        UIDropDownMenu_SetWidth( self, 120 );
+                        UIDropDownMenu_SetWidth(self, 120)
                     </OnShow>
                 </Scripts>
             </Frame>
@@ -682,13 +747,13 @@
                 <Scripts>
                     <OnShow>
                         -- Add options to the list
-                        UIDropDownMenu_Initialize( self, UberInventory_Quality_Init );
+                        UIDropDownMenu_Initialize(self, UberInventory_Quality_Init)
 
                         -- By default select first one from the list
-                        UIDropDownMenu_SetText( self, UBI_QUALITY[UBI_FILTER_QUALITY] );
+                        UIDropDownMenu_SetText(self, UBI_QUALITY[UBI_FILTER_QUALITY])
 
                         -- Set width
-                        UIDropDownMenu_SetWidth( self, 102 );
+                        UIDropDownMenu_SetWidth(self, 102)
                     </OnShow>
                 </Scripts>
             </Frame>
@@ -714,13 +779,13 @@
                 <Scripts>
                     <OnShow>
                         -- Add options to the list
-                        UIDropDownMenu_Initialize( self, UberInventory_Classes_Init );
+                        UIDropDownMenu_Initialize(self, UberInventory_Classes_Init)
 
                         -- By default select first one from the list
-                        UIDropDownMenu_SetText( self, UBI_CLASSES[UBI_FILTER_CLASSES].name );
+                        UIDropDownMenu_SetText(self, UBI_CLASSES[UBI_FILTER_CLASSES].name)
 
                         -- Set width
-                        UIDropDownMenu_SetWidth( self, 120 );
+                        UIDropDownMenu_SetWidth(self, 120)
                     </OnShow>
                 </Scripts>
             </Frame>
@@ -748,17 +813,17 @@
                 </Anchors>
                 <Scripts>
                     <OnTextChanged>
-                        UBI_FILTER_TEXT = self:GetText();
-                        UberInventory_DisplayItems();
+                        UBI_FILTER_TEXT = self:GetText()
+                        UberInventory_DisplayItems()
                     </OnTextChanged>
                     <OnEscapePressed>
-                        self:ClearFocus();
+                        self:ClearFocus()
                     </OnEscapePressed>
                     <OnTabPressed>
-                        self:ClearFocus();
+                        self:ClearFocus()
                     </OnTabPressed>
                     <OnEnterPressed>
-                        self:ClearFocus();
+                        self:ClearFocus()
                     </OnEnterPressed>
                 </Scripts>
             </EditBox>
@@ -773,7 +838,7 @@
                 </Anchors>
                 <Scripts>
                     <OnClick>
-                        UberInventoryFrameItemSearch:SetText( "" );
+                        UberInventoryFrameItemSearch:SetText("")
                     </OnClick>
                 </Scripts>
             </Button>
@@ -790,11 +855,11 @@
                 </Anchors>
                 <Scripts>
                     <OnLoad>
-                        self:RegisterForClicks( "LeftButtonUp", "RightButtonDown" );
+                        self:RegisterForClicks("LeftButtonUp", "RightButtonDown")
                     </OnLoad>
                     <OnClick>
-                        UberInventory_ResetFilters( button );
-						UberInventory_UpdateInventory( "all" );
+                        UberInventory_ResetFilters(button)
+                        UberInventory_UpdateInventory("all")
                     </OnClick>
                 </Scripts>
             </Button>
@@ -826,15 +891,15 @@
                 </Anchors>
                 <Scripts>
                     <OnLoad>
-                        self:EnableMouseWheel( true );
+                        self:EnableMouseWheel(true)
                         self:SetBackdrop({
                             edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
                             edgeSize = 16,
-                            insets = { left = 5, right = 5, top = 5, bottom = 5 }
-                        });
+                            insets = { left = 5, right = 5, top = 5, bottom = 5 },
+                        })
                     </OnLoad>
                     <OnMouseWheel>
-                        UberInventory_OnMouseWheel( UberInventoryFrameScroll, delta, "ITEMS" );
+                        UberInventory_OnMouseWheel(UberInventoryFrameScroll, delta, "ITEMS")
                         -- ScrollFrameTemplate_OnMouseWheel( self, delta );
                     </OnMouseWheel>
                 </Scripts>
@@ -867,7 +932,7 @@
                 </Anchors>
                 <Scripts>
                     <OnClick>
-                        UberInventory_Toggle_Main();
+                        UberInventory_Toggle_Main()
                     </OnClick>
                 </Scripts>
             </Button>
@@ -904,7 +969,7 @@
                 </Anchors>
                 <Scripts>
                     <OnClick>
-                        UberInventory_Toggle_Tokens();
+                        UberInventory_Toggle_Tokens()
                     </OnClick>
                 </Scripts>
             </Button>
@@ -941,7 +1006,7 @@
                 </Anchors>
                 <Scripts>
                     <OnClick>
-                        UberInventory_MailExpirationCheck_Dialog();
+                        UberInventory_MailExpirationCheck_Dialog()
                     </OnClick>
                 </Scripts>
             </Button>
@@ -978,7 +1043,19 @@
                 </Anchors>
                 <Scripts>
                     <OnClick>
-                        UberInventory_Toggle_DeletionList();
+                        UberInventory_Toggle_DeletionList()
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="$parentGoldButton" inherits="UIPanelButtonTemplate" text="UBI_GOLD_BUTTON">
+                <Size x="76" y="21"/>
+                <Anchors>
+                    <Anchor point="TOPRIGHT" relativeTo="$parentCharDelButton" relativePoint="TOPLEFT"/>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        UberInventory_ShowPlayerGold()
                     </OnClick>
                 </Scripts>
             </Button>
@@ -1006,21 +1083,21 @@
                 </Anchors>
                 <Scripts>
                     <OnEnter>
-                        GameTooltip:SetOwner( self, "ANCHOR_RIGHT" );
-                        GameTooltip:SetText( UBI_USABLE_ITEMS_TIP, nil, nil, nil, nil, 1 );
+                        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                        GameTooltip:SetText(UBI_USABLE_ITEMS_TIP, nil, nil, nil, nil, 1)
                     </OnEnter>
                     <OnLeave>
-                        GameTooltip:Hide();
+                        GameTooltip:Hide()
                     </OnLeave>
                     <OnShow>
-                        self:SetChecked( UBI_FILTER_USABLE );
-                        _G[ self:GetName() .. "Text" ]:SetText( UBI_USABLE_ITEMS );
-                        _G[ self:GetName() .. "Text" ]:ClearAllPoints();
-                        _G[ self:GetName() .. "Text" ]:SetPoint( "RIGHT", self, "LEFT", -4, 0 );
+                        self:SetChecked(UBI_FILTER_USABLE)
+                        _G[self:GetName() .. "Text"]:SetText(UBI_USABLE_ITEMS)
+                        _G[self:GetName() .. "Text"]:ClearAllPoints()
+                        _G[self:GetName() .. "Text"]:SetPoint("RIGHT", self, "LEFT", -4, 0)
                     </OnShow>
                     <OnClick>
-                        UBI_FILTER_USABLE = self:GetChecked();
-                        UberInventory_DisplayItems();
+                        UBI_FILTER_USABLE = self:GetChecked()
+                        UberInventory_DisplayItems()
                     </OnClick>
                 </Scripts>
             </CheckButton>
@@ -1029,20 +1106,20 @@
 
         <Scripts>
             <OnLoad>
-                tinsert( UISpecialFrames, self:GetName() );
-                UberInventory_InventoryScroll_Init();
+                tinsert(UISpecialFrames, self:GetName())
+                UberInventory_InventoryScroll_Init()
                 self:SetBackdrop({
                     bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
                     edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
                     tile = true,
                     tileSize = 32,
                     edgeSize = 32,
-                    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-                });
-                self:SetBackdropBorderColor(1, 1, 1, 1);
-                local titleText = _G[ self:GetName() .. "Text" ];
-                local fontFile, fontSize, fontFlags = titleText:GetFont();
-                titleText:SetFont( fontFile, fontSize + 4, fontFlags );
+                    insets = { left = 11, right = 12, top = 12, bottom = 11 },
+                })
+                self:SetBackdropBorderColor(1, 1, 1, 1)
+                local titleText = _G[self:GetName() .. "Text"]
+                local fontFile, fontSize, fontFlags = titleText:GetFont()
+                titleText:SetFont(fontFile, fontSize + 4, fontFlags)
             </OnLoad>
         </Scripts>
     </Frame>
@@ -1113,8 +1190,8 @@
                         self:SetBackdrop({
                             edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
                             edgeSize = 16,
-                            insets = { left = 5, right = 5, top = 5, bottom = 5 }
-                        });
+                            insets = { left = 5, right = 5, top = 5, bottom = 5 },
+                        })
                     </OnLoad>
                 </Scripts>
             </Frame>
@@ -1254,34 +1331,34 @@
                 </Anchors>
                 <Scripts>
                     <OnVerticalScroll>
-                        FauxScrollFrame_OnVerticalScroll( self, offset, 17, UberInventory_DisplayTokens );
+                        FauxScrollFrame_OnVerticalScroll(self, offset, 17, UberInventory_DisplayTokens)
                     </OnVerticalScroll>
                 </Scripts>
             </ScrollFrame>
         </Frames>
         <Scripts>
             <OnShow>
-                UberInventory_DisplayTokens();
+                UberInventory_DisplayTokens()
             </OnShow>
             <OnLoad>
-                self:EnableMouseWheel( true );
+                self:EnableMouseWheel(true)
                 self:SetBackdrop({
                     bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
                     edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
                     tile = true,
                     tileSize = 32,
                     edgeSize = 32,
-                    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-                });
-                self:SetBackdropBorderColor(1, 1, 1, 1);
+                    insets = { left = 11, right = 12, top = 12, bottom = 11 },
+                })
+                self:SetBackdropBorderColor(1, 1, 1, 1)
             </OnLoad>
             <OnMouseWheel>
-                UberInventory_OnMouseWheel( UberInventoryTokensScroll, delta, "TOKENS" );
+                UberInventory_OnMouseWheel(UberInventoryTokensScroll, delta, "TOKENS")
             </OnMouseWheel>
-			<OnMouseDown>
-				<!-- This prevents errors displaying regarding the frame being not movable -->
-				self:StopMovingOrSizing();
-			</OnMouseDown>
+            <OnMouseDown>
+                <!-- This prevents errors displaying regarding the frame being not movable -->
+                self:StopMovingOrSizing()
+            </OnMouseDown>
         </Scripts>
     </Frame>
 	
@@ -1352,8 +1429,8 @@
                         self:SetBackdrop({
                             edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
                             edgeSize = 16,
-                            insets = { left = 5, right = 5, top = 5, bottom = 5 }
-                        });
+                            insets = { left = 5, right = 5, top = 5, bottom = 5 },
+                        })
                     </OnLoad>
                 </Scripts>
             </Frame>
@@ -1493,34 +1570,34 @@
                 </Anchors>
                 <Scripts>
                     <OnVerticalScroll>
-                        FauxScrollFrame_OnVerticalScroll( self, offset, 17, UberInventory_DisplayDeletionList );
+                        FauxScrollFrame_OnVerticalScroll(self, offset, 17, UberInventory_DisplayDeletionList)
                     </OnVerticalScroll>
                 </Scripts>
             </ScrollFrame>
         </Frames>
         <Scripts>
             <OnShow>
-                UberInventory_DisplayDeletionList();
+                UberInventory_DisplayDeletionList()
             </OnShow>
             <OnLoad>
-                self:EnableMouseWheel( true );
+                self:EnableMouseWheel(true)
                 self:SetBackdrop({
                     bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
                     edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
                     tile = true,
                     tileSize = 32,
                     edgeSize = 32,
-                    insets = { left = 11, right = 12, top = 12, bottom = 11 }
-                });
-                self:SetBackdropBorderColor(1, 1, 1, 1);
+                    insets = { left = 11, right = 12, top = 12, bottom = 11 },
+                })
+                self:SetBackdropBorderColor(1, 1, 1, 1)
             </OnLoad>
             <OnMouseWheel>
-                UberInventory_OnMouseWheel( UberInventoryDeletionListScroll, delta, "DELETION" );
+                UberInventory_OnMouseWheel(UberInventoryDeletionListScroll, delta, "DELETION")
             </OnMouseWheel>
-			<OnMouseDown>
-				<!-- This prevents errors displaying regarding the frame being not movable -->
-				self:StopMovingOrSizing();
-			</OnMouseDown>
+            <OnMouseDown>
+                <!-- This prevents errors displaying regarding the frame being not movable -->
+                self:StopMovingOrSizing()
+            </OnMouseDown>
         </Scripts>
     </Frame>
 
@@ -1528,10 +1605,11 @@
     <GameTooltip name="UberInventory_ItemTooltip" inherits="GameTooltipTemplate" hidden="false">
         <Scripts>
             <Onload>
-                self:SetOwner( UIParent, "ANCHOR_NONE" );
+                self:SetOwner(UIParent, "ANCHOR_NONE")
             </Onload>
             <OnUpdate>
-                    <!-- Do not handle OnUpdate events -->
+
+                <!-- Do not handle OnUpdate events -->
             </OnUpdate>
         </Scripts>
     </GameTooltip>

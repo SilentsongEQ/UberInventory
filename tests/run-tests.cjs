@@ -25,8 +25,8 @@ const manifest = read('UberInventory.toc');
 for (const line of manifest.split(/\r?\n/).filter(line => line.trim() && !line.startsWith('#'))) {
     assert(fs.existsSync(line.trim().replace(/\\/g, path.sep)), `Missing TOC file: ${line}`);
 }
-assert.match(manifest, /^## Version: 12\.1\.5\.3\r?$/m);
-assert.match(read('changelog.txt'), /^Version 12\.1\.5\.3\r?$/m);
+assert.match(manifest, /^## Version: 12\.1\.7\.2\r?$/m);
+assert.match(read('changelog.txt'), /^Version 12\.1\.7\.2\r?$/m);
 assert(manifest.indexOf('UberInventory_items.lua') < manifest.indexOf('\nUberInventory.lua'));
 assert.match(read('UberInventory_globals.lua'), /"GET_ITEM_INFO_RECEIVED"/);
 assert.match(read('UberInventory_globals.lua'), /"ITEM_DATA_LOAD_RESULT"/);
@@ -108,7 +108,7 @@ assert.equal(functions.length, names.length, 'Every requested production functio
 run(functions.map(node => source.slice(...node.range)).join('\n') + '\n'
     + read('tests/inventory_regressions_test.lua'), 'Inventory regressions');
 
-const badgeNames = [...names, 'UberInventory_ResetCount', 'UberInventory_Save_AccountBank',
+const badgeNames = [...names, 'UberInventory_ResetCount', 'SaveAccountBankMoney', 'UberInventory_Save_AccountBank',
     'UberInventory_Save_Guildbank', 'UberInventory_Transfer'];
 const badgeFunctions = parser.parse(source, { luaVersion: '5.2', ranges: true }).body
     .filter(node => node.type === 'FunctionDeclaration' && badgeNames.includes(node.identifier?.name));
@@ -117,7 +117,21 @@ run(badgeFunctions.map(node => source.slice(...node.range)).join('\n') + '\n'
     + read('tests/inventory_badges_test.lua'), 'Copy-aware inventory badges');
 
 const tree = parser.parse(source, { luaVersion: '5.2', ranges: true });
-const reviewNames = ['UberInventory_AddItemInfo', 'UberInventory_Search', 'UberInventory_Save_AccountBank'];
+const deletionNames = ['UberInventory_SetState', 'UberInventory_GetAlts', 'UberInventory_GetGuildbanks',
+    'UberInventory_OnMouseWheel', 'UberInventory_DisplayDeletionList', 'UberInventory_DisplayDeletionList_Click',
+    'UberInventory_RemoveData'];
+const deletionFunctions = tree.body.filter(node => node.type === 'FunctionDeclaration'
+    && deletionNames.includes(node.identifier?.name));
+const deletionPopup = tree.body.find(node => node.type === 'AssignmentStatement'
+    && node.variables.some(variable => variable.base?.name === 'StaticPopupDialogs'
+        && source.slice(...variable.index.range) === '"UBI_CONFIRM_DELETE"'));
+assert.equal(deletionFunctions.length, deletionNames.length);
+assert(deletionPopup, 'Deletion popup must load from production');
+run('StaticPopupDialogs = {}\n' + source.slice(...deletionPopup.range) + '\n'
+    + deletionFunctions.map(node => source.slice(...node.range)).join('\n') + '\n'
+    + read('tests/deletion_list_test.lua'), 'Character and guild deletion');
+
+const reviewNames = ['UberInventory_AddItemInfo', 'UberInventory_Search', 'SaveAccountBankMoney', 'UberInventory_Save_AccountBank'];
 run(tree.body.filter(node => node.type === 'FunctionDeclaration' && reviewNames.includes(node.identifier?.name))
     .map(node => source.slice(...node.range)).join('\n') + '\n'
     + read('tests/review_regressions_test.lua'), 'Tooltip counts, combined searches, shared-bank metadata');

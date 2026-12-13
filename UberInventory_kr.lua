@@ -4,6 +4,5 @@
     ================================================================= --]]
 
 -- Strings used within UberInventory
-if (GetLocale()=="koKR") then
-
-end;
+if GetLocale() == "koKR" then
+end

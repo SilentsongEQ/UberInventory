@@ -1,8 +1,8 @@
 <Bindings>
     <Binding name="TOGGLEUBI" header="UBI">
-        UberInventory_Toggle_Main();
+        UberInventory_Toggle_Main()
     </Binding>
     <Binding name="TOGGLEUBITOOLTIP">
-        UberInventory_Toggle_Tooltip();
+        UberInventory_Toggle_Tooltip()
     </Binding>
 </Bindings>

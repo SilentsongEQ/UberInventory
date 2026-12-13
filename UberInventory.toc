@@ -1,6 +1,6 @@
-## Interface: 120105
+## Interface: 120107
 ## Title: UberInventory |cfffe7b2cReborn|r
-## Version: 12.1.5.3
+## Version: 12.1.7.2
 ## X-ShowUpgradeMessage: false
 ## X-Patcher: 2
 ## Author: SilentsongEQ

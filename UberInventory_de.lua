@@ -4,6 +4,5 @@
     ================================================================= --]]
 
 -- Strings used within UberInventory
-if (GetLocale()=="deDE") then
-
-end;
+if GetLocale() == "deDE" then
+end
